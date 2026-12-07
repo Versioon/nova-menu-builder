@@ -214,6 +214,7 @@
               :resource-name="resourceName"
               :errors="wrappedErrors"
               :show-errors="true"
+              :show-help-text="field.helpText != null"
               class="menu-item-component"
               :fullWidthContent="true"
             />
