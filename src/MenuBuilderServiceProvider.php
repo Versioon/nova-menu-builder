@@ -6,6 +6,7 @@ use Laravel\Nova\Nova;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Validator;
+use Laravel\Nova\Http\Middleware\Authenticate;
 use Versioon\MenuBuilder\Http\Middleware\Authorize;
 use Versioon\MenuBuilder\Commands\CreateMenuItemType;
 use Outl1ne\NovaTranslationsLoader\LoadsNovaTranslations;
@@ -62,14 +63,14 @@ class MenuBuilderServiceProvider extends ServiceProvider
     protected function registerRoutes()
     {
         // Register nova routes
-        Nova::router()->group(function ($router) {
+        Nova::router(['nova', Authenticate::class, Authorize::class])->group(function ($router) {
             $path = '/menus';
             $router->get($path, fn () => inertia('NovaMenu', ['basePath' => $path]));
         });
 
         if ($this->app->routesAreCached()) return;
 
-        Route::middleware(['nova', Authorize::class])
+        Route::middleware(['nova:api', Authorize::class])
             ->namespace('Versioon\MenuBuilder\Http\Controllers')
             ->prefix('nova-vendor/nova-menu')
             ->group(__DIR__ . '/../routes/api.php');

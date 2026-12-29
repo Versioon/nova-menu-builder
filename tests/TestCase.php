@@ -3,7 +3,9 @@
 namespace Versioon\MenuBuilder\Tests;
 
 use Illuminate\Support\Facades\Route;
+use Laravel\Nova\Nova;
 use Orchestra\Testbench\TestCase as Orchestra;
+use Versioon\MenuBuilder\MenuBuilder;
 use Versioon\MenuBuilder\MenuBuilderServiceProvider;
 
 abstract class TestCase extends Orchestra
@@ -13,6 +15,8 @@ abstract class TestCase extends Orchestra
         parent::setUp();
 
         Route::middlewareGroup('nova', []);
+        Route::middlewareGroup('nova:api', []);
+        Nova::$tools = [MenuBuilder::make()];
 
         $this->setUpDatabase($this->app);
     }
