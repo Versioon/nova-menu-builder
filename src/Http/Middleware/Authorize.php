@@ -2,6 +2,7 @@
 
 namespace Versioon\MenuBuilder\Http\Middleware;
 
+use Laravel\Nova\Nova;
 use Versioon\MenuBuilder\MenuBuilder;
 
 class Authorize
@@ -15,6 +16,8 @@ class Authorize
      */
     public function handle($request, $next)
     {
-        return resolve(MenuBuilder::class)->authorize($request) ? $next($request) : abort(403);
+        $tool = collect(Nova::registeredTools())->first(fn ($tool) => $tool instanceof MenuBuilder);
+
+        return optional($tool)->authorize($request) ? $next($request) : abort(403);
     }
 }

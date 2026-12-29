@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- The menu builder's page and endpoints now require a logged-in user with access to Nova. Previously they accepted requests from guests.
+- They now also respect the `canSee` of the registered `MenuBuilder` tool, which was ignored before.
+
 ## [10.0.1] - 07-12-2026
 
 ### Fixed
