@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_a4a8fb4fc0e410::t_826a6c4d10c808 8-14
+src/Http/Middleware/Authorize.php
+  s_a4a8fb4fc0e410::t_84395b62bce7bc 5,19-21
+src/MenuBuilderServiceProvider.php
+  s_a4a8fb4fc0e410::t_7fa00eb5ed4052 9,66,73
+tests/AuthorizationTest.php
+  s_a4a8fb4fc0e410::t_e5d543d0bc632c 1-34
+tests/TestCase.php
+  s_a4a8fb4fc0e410::t_16b3cb536471d1 6,8,18-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "20ab1f2f4675a05d709d1d0c83070be4d57db773",
+  "prompts": {},
+  "sessions": {
+    "s_a4a8fb4fc0e410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4929298d-cde9-454e-9e3b-971933e11a30",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Tarvo Reinpalu <tarvo@versioon.ee>"
+    }
+  }
+}
